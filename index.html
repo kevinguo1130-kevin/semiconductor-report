@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>半导体产业投研深度报告 | 实时更新</title>
+<style>
+  :root {
+    --bg: #06090f; --card: #0e1420; --card2: #141c2b;
+    --accent: #00d4ff; --accent2: #7c6aff; --accent3: #ff5c8a;
+    --accent4: #00e88f; --accent5: #ffb547; --accent6: #ff7b54;
+    --text: #dfe5f0; --text-muted: #7a879e;
+    --border: #192033; --border2: #1e2a42;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+
+  /* Hero */
+  .hero { text-align: center; padding: 80px 20px 65px; background: linear-gradient(160deg, #06090f 0%, #0c1328 35%, #120e38 60%, #06090f 100%); border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -40%; left: 25%; width: 50%; height: 180%; background: radial-gradient(ellipse, rgba(0,212,255,0.05) 0%, transparent 65%); }
+  .hero::after { content: ''; position: absolute; bottom: -30%; right: 15%; width: 40%; height: 120%; background: radial-gradient(ellipse, rgba(124,106,255,0.04) 0%, transparent 60%); }
+  .hero h1 { font-size: 2.6rem; font-weight: 800; background: linear-gradient(120deg, #00d4ff, #7c6aff, #ff5c8a); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 12px; position: relative; letter-spacing: 1px; }
+  .hero .subtitle { font-size: 1.15rem; color: var(--text-muted); position: relative; margin-bottom: 6px; font-weight: 500; }
+  .hero .focus { font-size: 0.88rem; color: rgba(0,212,255,0.7); position: relative; }
+  .hero .date-badge { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; padding: 6px 22px; border-radius: 20px; border: 1px solid rgba(0,212,255,0.35); color: var(--accent); font-size: 0.82rem; position: relative; }
+  .live-dot { width: 8px; height: 8px; background: var(--accent4); border-radius: 50%; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.2); } }
+
+  .container { max-width: 1260px; margin: 0 auto; padding: 36px 22px; }
+  .section-title { font-size: 1.45rem; font-weight: 700; margin: 52px 0 22px; padding-left: 16px; border-left: 4px solid var(--accent); display: flex; align-items: center; gap: 10px; }
+  .section-title .icon { font-size: 1.3rem; }
+  .section-subtitle { font-size: 1.1rem; font-weight: 600; margin: 28px 0 14px; color: var(--accent2); }
+
+  /* 卡片 */
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; margin-bottom: 20px; transition: transform 0.2s; }
+  .card:hover { transform: translateY(-1px); }
+  .card h3 { font-size: 1.05rem; margin-bottom: 12px; color: var(--accent); }
+  .card p, .card li { font-size: 0.87rem; line-height: 1.8; }
+  .card ul { padding-left: 16px; }
+  .card li { margin-bottom: 5px; }
+
+  /* 今日要闻 */
+  .news-timeline { position: relative; padding-left: 20px; margin-bottom: 32px; }
+  .news-timeline::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(180deg, var(--accent), var(--accent2), var(--accent3)); }
+  .news-item { position: relative; padding: 16px 20px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 14px; margin-left: 10px; }
+  .news-item::before { content: ''; position: absolute; left: -26px; top: 20px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg); box-shadow: 0 0 0 2px var(--accent); }
+  .news-item.hot::before { background: var(--accent3); box-shadow: 0 0 0 2px var(--accent3); }
+  .news-item .news-tag { display: inline-block; padding: 2px 10px; border-radius: 10px; font-size: 0.7rem; font-weight: 600; margin-bottom: 8px; background: rgba(0,212,255,0.1); color: var(--accent); border: 1px solid rgba(0,212,255,0.25); }
+  .news-item.hot .news-tag { background: rgba(255,92,138,0.15); color: var(--accent3); border: 1px solid rgba(255,92,138,0.3); }
+  .news-item .news-title { font-size: 0.95rem; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .news-item .news-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* KPI */
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin-bottom: 28px; }
+  .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 14px; text-align: center; }
+  .kpi-card .num { font-size: 1.7rem; font-weight: 800; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .kpi-card .desc { font-size: 0.73rem; color: var(--text-muted); margin-top: 5px; line-height: 1.45; }
+
+  /* 全球玩家 */
+  .player-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 18px; margin-bottom: 24px; }
+  .player-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; position: relative; overflow: hidden; }
+  .player-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .player-card.nvidia::before { background: linear-gradient(90deg, #76b900, #00d4ff); }
+  .player-card.google::before { background: linear-gradient(90deg, #4285f4, #34a853, #fbbc04, #ea4335); }
+  .player-card.amd::before { background: linear-gradient(90deg, #ed1c24, #000); }
+  .player-card.tsmc::before { background: linear-gradient(90deg, #00a4e4, #005b99); }
+  .player-card.sk::before { background: linear-gradient(90deg, #e31837, #f58025); }
+  .player-card.bytedance::before { background: linear-gradient(90deg, #00c6ff, #0072ff); }
+  .player-card .player-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .player-card .player-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--card2); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+  .player-card .player-name { font-size: 1.1rem; font-weight: 700; }
+  .player-card .player-tag { font-size: 0.72rem; color: var(--text-muted); }
+  .player-card .player-metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+  .player-card .pm-item { background: var(--card2); border-radius: 8px; padding: 10px; text-align: center; }
+  .player-card .pm-item .val { font-size: 1rem; font-weight: 700; color: var(--accent4); }
+  .player-card .pm-item .lab { font-size: 0.68rem; color: var(--text-muted); margin-top: 2px; }
+  .player-card .player-impact { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; }
+  .player-card .player-impact strong { color: var(--accent); }
+
+  /* 传导链 */
+  .chain-flow { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 28px; margin: 24px 0; }
+  .chain-flow h4 { font-size: 1rem; color: var(--accent); margin-bottom: 20px; text-align: center; }
+  .chain-steps { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+  .chain-step { background: linear-gradient(135deg, rgba(0,212,255,0.1), rgba(124,106,255,0.1)); border: 1px solid rgba(0,212,255,0.25); border-radius: 10px; padding: 12px 18px; text-align: center; min-width: 140px; }
+  .chain-step .step-title { font-size: 0.85rem; font-weight: 600; color: var(--accent); }
+  .chain-step .step-desc { font-size: 0.72rem; color: var(--text-muted); margin-top: 4px; }
+  .chain-arrow { color: var(--accent2); font-size: 1.2rem; }
+  .chain-output { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px; padding-top: 20px; border-top: 1px dashed var(--border); }
+  .chain-out-item { background: rgba(0,232,143,0.08); border: 1px solid rgba(0,232,143,0.2); border-radius: 8px; padding: 8px 14px; font-size: 0.8rem; color: var(--accent4); }
+
+  /* 投资人观点 */
+  .view-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; margin-bottom: 24px; }
+  .view-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+  .view-card .view-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+  .view-sides { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .view-side { padding: 14px; border-radius: 10px; }
+  .view-side.bull { background: rgba(0,232,143,0.06); border: 1px solid rgba(0,232,143,0.15); }
+  .view-side.bear { background: rgba(255,92,138,0.06); border: 1px solid rgba(255,92,138,0.15); }
+  .view-side h5 { font-size: 0.85rem; margin-bottom: 10px; }
+  .view-side.bull h5 { color: var(--accent4); }
+  .view-side.bear h5 { color: var(--accent3); }
+  .view-side ul { padding-left: 14px; }
+  .view-side li { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 5px; line-height: 1.5; }
+  .view-divider { grid-column: 1 / -1; text-align: center; padding: 10px; background: var(--card2); border-radius: 8px; margin-top: 6px; }
+  .view-divider .div-title { font-size: 0.75rem; color: var(--accent5); font-weight: 600; }
+  .view-divider .div-text { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
+
+  /* 信号卡 */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+  .sig { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; position: relative; overflow: hidden; }
+  .sig::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .sig.s1::before { background: linear-gradient(90deg, #00d4ff, #7c6aff); }
+  .sig.s2::before { background: linear-gradient(90deg, #ff5c8a, #ffb547); }
+  .sig.s3::before { background: linear-gradient(90deg, #00e88f, #00d4ff); }
+  .sig.s4::before { background: linear-gradient(90deg, #7c6aff, #ff5c8a); }
+  .sig.s5::before { background: linear-gradient(90deg, #ffb547, #ff7b54); }
+  .sig h4 { font-size: 0.95rem; margin-bottom: 4px; }
+  .sig .meta { font-size: 0.73rem; color: var(--text-muted); margin-bottom: 10px; }
+  .sig .row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid rgba(25,32,51,0.5); font-size: 0.8rem; }
+  .sig .row:last-child { border-bottom: none; }
+  .sig .row .lb { color: var(--text-muted); }
+
+  /* 表格 */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  th { background: rgba(0,212,255,0.06); color: var(--accent); font-weight: 600; text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--border); white-space: nowrap; }
+  td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:hover td { background: rgba(0,212,255,0.02); }
+
+  /* 徽章 */
+  .badge { display: inline-block; padding: 1px 9px; border-radius: 10px; font-size: 0.7rem; font-weight: 600; }
+  .b-hot { background: rgba(255,92,138,0.12); color: var(--accent3); border: 1px solid rgba(255,92,138,0.25); }
+  .b-up { background: rgba(0,232,143,0.12); color: var(--accent4); border: 1px solid rgba(0,232,143,0.25); }
+  .b-core { background: rgba(0,212,255,0.12); color: var(--accent); border: 1px solid rgba(0,212,255,0.25); }
+  .b-new { background: rgba(124,106,255,0.12); color: var(--accent2); border: 1px solid rgba(124,106,255,0.25); }
+  .b-warn { background: rgba(255,181,71,0.12); color: var(--accent5); border: 1px solid rgba(255,181,71,0.25); }
+
+  /* 提示框 */
+  .ins { background: linear-gradient(135deg, rgba(0,212,255,0.05), rgba(124,106,255,0.05)); border: 1px solid rgba(0,212,255,0.12); border-radius: 12px; padding: 20px 24px; margin: 16px 0; font-size: 0.87rem; line-height: 1.8; }
+  .ins strong { color: var(--accent); }
+  .ins .warn { color: var(--accent5); }
+  .ins .red { color: var(--accent3); }
+
+  /* 公司深度 */
+  .company-deep { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 26px; margin-bottom: 22px; }
+  .company-deep .hd { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; flex-wrap: wrap; }
+  .company-deep .hd h3 { font-size: 1.15rem; color: var(--accent); margin: 0; }
+  .company-deep .hd .code { font-size: 0.82rem; color: var(--text-muted); }
+  .company-deep .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .company-deep .metric { background: var(--card2); border-radius: 8px; padding: 10px 12px; text-align: center; }
+  .company-deep .metric .val { font-size: 1.15rem; font-weight: 700; color: var(--accent4); }
+  .company-deep .metric .lab { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; }
+  .company-deep .logic { margin-top: 12px; }
+  .company-deep .logic h4 { font-size: 0.9rem; color: var(--accent2); margin-bottom: 6px; }
+  .company-deep .logic ul { padding-left: 16px; }
+  .company-deep .logic li { font-size: 0.83rem; margin-bottom: 4px; line-height: 1.7; }
+  .company-deep .logic li strong { color: var(--accent); }
+  .opp-risk { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+  .opp-risk > div { padding: 14px; border-radius: 10px; }
+  .opp-risk .opp { background: rgba(0,232,143,0.04); border: 1px solid rgba(0,232,143,0.12); }
+  .opp-risk .rsk { background: rgba(255,92,138,0.04); border: 1px solid rgba(255,92,138,0.12); }
+  .opp-risk h5 { font-size: 0.82rem; margin-bottom: 6px; }
+  .opp-risk .opp h5 { color: var(--accent4); }
+  .opp-risk .rsk h5 { color: var(--accent3); }
+  .opp-risk li { font-size: 0.8rem; margin-bottom: 3px; }
+  .opp-risk ul { padding-left: 14px; }
+
+  /* 风险 */
+  .risk { display: flex; gap: 12px; margin-bottom: 14px; padding: 14px; background: var(--card2); border-radius: 10px; }
+  .risk .lv { flex-shrink: 0; font-weight: 700; font-size: 0.8rem; min-width: 52px; }
+  .risk .lv.h { color: var(--accent3); }
+  .risk .lv.m { color: var(--accent5); }
+  .risk .lv.l { color: var(--accent4); }
+  .risk .dt { font-size: 0.83rem; }
+  .risk .dt strong { color: var(--text); }
+
+  /* 数据来源 */
+  .data-sources { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin: 24px 0; }
+  .data-sources h4 { font-size: 0.9rem; color: var(--accent); margin-bottom: 12px; }
+  .data-sources .source-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+  .data-sources .source-item { font-size: 0.78rem; color: var(--text-muted); padding: 6px 0; border-bottom: 1px solid var(--border); }
+
+  /* Footer */
+  .footer { text-align: center; padding: 36px 20px; color: var(--text-muted); font-size: 0.74rem; border-top: 1px solid var(--border); margin-top: 50px; line-height: 1.7; }
+
+  /* Live Ticker */
+  .live-bar { background: rgba(14,20,32,.92); border-bottom: 1px solid var(--border); padding: 10px 0; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(12px); }
+  .live-inner { max-width: 1260px; margin: 0 auto; padding: 0 22px; }
+  .live-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px; }
+  .live-header .status { display: flex; align-items: center; gap: 6px; font-size: .78rem; }
+  .live-header .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent4); animation: pulse 2s infinite; }
+  .live-header .dot.closed { background: var(--accent5); animation: none; }
+  .live-header .time { color: var(--text-muted); font-size: .72rem; }
+  .live-header .refresh-btn { background: rgba(0,212,255,.1); border: 1px solid rgba(0,212,255,.25); color: var(--accent); font-size: .72rem; padding: 3px 12px; border-radius: 14px; cursor: pointer; transition: all .2s; }
+  .live-header .refresh-btn:hover { background: rgba(0,212,255,.2); }
+  .live-header .auto-label { font-size: .68rem; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
+  .live-header .auto-label input { accent-color: var(--accent); }
+  .ticker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+  .tick { background: var(--card2); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; border: 1px solid transparent; transition: border-color .3s; }
+  .tick.up { border-color: rgba(0,232,143,.15); } .tick.dn { border-color: rgba(255,92,138,.15); }
+  .tick .tk-name { font-size: .72rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tick .tk-row { display: flex; justify-content: space-between; align-items: baseline; }
+  .tick .tk-price { font-size: 1rem; font-weight: 700; }
+  .tick .tk-chg { font-size: .75rem; font-weight: 600; padding: 1px 6px; border-radius: 4px; }
+  .tick .tk-price.up, .tick .tk-chg.up { color: var(--accent4); }
+  .tick .tk-price.dn, .tick .tk-chg.dn { color: var(--accent3); }
+  .tick .tk-chg.up { background: rgba(0,232,143,.1); } .tick .tk-chg.dn { background: rgba(255,92,138,.1); }
+  .tick .tk-price.flat, .tick .tk-chg.flat { color: var(--text-muted); }
+  .tick .tk-extra { font-size: .65rem; color: var(--text-muted); display: flex; justify-content: space-between; }
+  .idx-row { display: flex; gap: 16px; margin-bottom: 8px; flex-wrap: wrap; }
+  .idx-item { font-size: .78rem; display: flex; gap: 6px; align-items: center; }
+  .idx-item .idx-name { color: var(--text-muted); } .idx-item .idx-val { font-weight: 600; }
+  .idx-item .idx-val.up { color: var(--accent4); } .idx-item .idx-val.dn { color: var(--accent3); }
+  .live-loading { text-align: center; padding: 16px; color: var(--text-muted); font-size: .8rem; }
+  .flash { animation: flashBg .6s; }
+  @keyframes flashBg { 0% { background: rgba(0,212,255,.08); } 100% { background: transparent; } }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 1.6rem; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .opp-risk { grid-template-columns: 1fr; }
+    .company-deep .metrics { grid-template-columns: repeat(2, 1fr); }
+    .player-grid { grid-template-columns: 1fr; }
+    .view-sides { grid-template-columns: 1fr; }
+    .chain-steps { flex-direction: column; }
+    .chain-arrow { transform: rotate(90deg); }
+    .ticker-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 实时行情栏 ===== -->
+<div class="live-bar" id="liveBar">
+<div class="live-inner">
+<div class="live-header">
+  <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">正在连接行情...</span></div>
+  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+    <span class="time" id="updateTime"></span>
+    <label class="auto-label"><input type="checkbox" id="autoRefresh" checked> 自动刷新(30s)</label>
+    <button class="refresh-btn" onclick="fetchAllData()">⟳ 手动刷新</button>
+  </div>
+</div>
+<div class="idx-row" id="idxRow"></div>
+<div class="ticker-grid" id="tickerGrid"><div class="live-loading">正在加载12大核心标的实时行情...</div></div>
+</div>
+</div>
+
+<!-- ===== Hero ===== -->
+<div class="hero">
+  <h1>半导体产业投研深度报告</h1>
+  <p class="subtitle">存储 · 光模块 · 芯片设备 · 光刻胶 · PCB</p>
+  <p class="focus">全球产业链深度追踪 | 一级市场 × 二级市场 | AI算力 + 国产替代 + 存储涨价 | 实时行情自动更新</p>
+  <span class="date-badge"><span class="live-dot"></span><span id="heroDateText">每日更新</span></span>
+</div>
+
+<div class="container">
+
+<!-- ===== 今日要闻速递 ===== -->
+<h2 class="section-title"><span class="icon">🔥</span> 今日要闻速递（4月9日更新）</h2>
+<div class="news-timeline">
+  <div class="news-item hot">
+    <span class="news-tag">年报炸裂</span>
+    <div class="news-title">英伟达FY2026全年营收$2159亿（+65%），Q4单季$681亿创纪录</div>
+    <div class="news-desc">Q4营收$681亿（环比+20%、同比+73%），数据中心收入$623亿；FY2027Q1指引$780亿（±2%）；Blackwell收入Q4环比+17%；Rubin平台2026H2启动量产</div>
+  </div>
+  <div class="news-item hot">
+    <span class="news-tag">三星涨价</span>
+    <div class="news-title">三星Q2 DRAM全品类再涨30%，继Q1涨100%后涨势不止</div>
+    <div class="news-desc">4月7日确认Q2合约价平均+30%，覆盖HBM+PC+手机DRAM全线；TrendForce预计Q2整体DRAM合约价+58-63%、NAND+70-75%；DRAM已占入门手机物料成本35%</div>
+  </div>
+  <div class="news-item hot">
+    <span class="news-tag">业绩暴增</span>
+    <div class="news-title">存储四剑客Q1业绩集体爆发，德明利净利超全年4.5倍</div>
+    <div class="news-desc">德明利Q1净利31.5~36.5亿（去年亏损→暴增）；佰维1-2月净利15~18亿≈全年2倍、Q1预估20~24亿；SK海力士称"无法满足所有客户需求，涨价贯穿全年"</div>
+  </div>
+  <div class="news-item hot">
+    <span class="news-tag">HBM4竞赛</span>
+    <div class="news-title">SK海力士HBM4量产提前至2月，全球市场规模达$546亿</div>
+    <div class="news-desc">M15X工厂量产从6月提前至2月，月产能目标5.5~6万片；Counterpoint预测SK海力士HBM4市占54%、三星28%、美光18%；库存仅剩约4周</div>
+  </div>
+  <div class="news-item">
+    <span class="news-tag">CapEx翻倍</span>
+    <div class="news-title">Alphabet 2026年CapEx达$1750-1850亿，Q4单季$279亿</div>
+    <div class="news-desc">较2025年$914亿近翻倍；1.6T光模块需求上调至1400万只（高盛1月上调280%）；TPU v7/v7e试产推进中</div>
+  </div>
+  <div class="news-item">
+    <span class="news-tag">A股爆发</span>
+    <div class="news-title">4月初半导体板块全面爆发，光刻机/光模块/存储轮动上涨</div>
+    <div class="news-desc">4月1日德明利竞价涨停，存储板块集体爆发；4月3日光刻机/光刻胶/CPO板块逆市爆发；科创板半导体ETF份额Q1较年初翻番；联想/戴尔/惠普终端涨价最高20%</div>
+  </div>
+  <div class="news-item">
+    <span class="news-tag">CoWoS扩产</span>
+    <div class="news-title">台积电CoWoS产能年底达11.5万片/月，仍供不应求</div>
+    <div class="news-desc">较2025年底7万片/月增长64%；摩根士丹利预测英伟达CoWoS需求59.5万片/年、占全球60%；OSAT厂商持续受惠外溢订单</div>
+  </div>
+</div>
+
+<!-- ===== KPI仪表盘 ===== -->
+<h2 class="section-title"><span class="icon">📊</span> KPI仪表盘</h2>
+<div class="kpi-grid">
+  <div class="kpi-card"><div class="num">$2159亿</div><div class="desc">英伟达FY2026全年营收<br>Q4单季$681亿创纪录</div></div>
+  <div class="kpi-card"><div class="num">$1750-1850亿</div><div class="desc">Alphabet 2026 CapEx<br>较$914亿近翻倍</div></div>
+  <div class="kpi-card"><div class="num">Q1涨100%</div><div class="desc">三星DRAM同比涨幅<br>Q2再涨30%（全品类）</div></div>
+  <div class="kpi-card"><div class="num">$546亿</div><div class="desc">2026全球HBM市场规模<br>同比+58%（高盛预测）</div></div>
+  <div class="kpi-card"><div class="num">11.5万片</div><div class="desc">台积电CoWoS月产能<br>年底目标（+64%）</div></div>
+  <div class="kpi-card"><div class="num">1400万只</div><div class="desc">全球1.6T光模块需求<br>高盛上调至280%增长</div></div>
+</div>
+
+<!-- ===== 全球产业链核心玩家 ===== -->
+<h2 class="section-title"><span class="icon">🌐</span> 全球产业链核心玩家</h2>
+<div class="player-grid">
+  <div class="player-card nvidia">
+    <div class="player-header"><div class="player-icon">🟢</div><div><div class="player-name">NVIDIA 英伟达</div><div class="player-tag">AI芯片霸主 / FY2026全年$2159亿</div></div></div>
+    <div class="player-metrics">
+      <div class="pm-item"><div class="val">$681亿</div><div class="lab">Q4 FY2026营收(+73%)</div></div>
+      <div class="pm-item"><div class="val">$2159亿</div><div class="lab">FY2026全年(+65%)</div></div>
+      <div class="pm-item"><div class="val">$780亿</div><div class="lab">FY2027Q1指引</div></div>
+      <div class="pm-item"><div class="val">60%</div><div class="lab">CoWoS产能占比</div></div>
+    </div>
+    <div class="player-impact"><strong>A股传导：</strong>Blackwell量产+Rubin平台H2启动 → <strong>1.6T光模块</strong>（中际旭创/新易盛）+ <strong>HBM4需求</strong>（SK海力士供应链）+ <strong>CoWoS设备</strong>（北方华创/中微公司）</div>
+  </div>
+  <div class="player-card google">
+    <div class="player-header"><div class="player-icon">🔵</div><div><div class="player-name">Alphabet 谷歌</div><div class="player-tag">TPU自研 / CapEx近翻倍至$1850亿</div></div></div>
+    <div class="player-metrics">
+      <div class="pm-item"><div class="val">$1750-1850亿</div><div class="lab">2026年CapEx</div></div>
+      <div class="pm-item"><div class="val">$279亿</div><div class="lab">Q4单季CapEx</div></div>
+      <div class="pm-item"><div class="val">1400万只</div><div class="lab">1.6T光模块需求(高盛)</div></div>
+      <div class="pm-item"><div class="val">TPU v7</div><div class="lab">MediaTek试产中</div></div>
+    </div>
+    <div class="player-impact"><strong>A股传导：</strong>千亿级CapEx落地+1.6T需求暴增280% → <strong>1.6T光模块</strong>（中际旭创/新易盛/天孚通信）+ <strong>数据中心PCB</strong>（沪电股份/深南电路）</div>
+  </div>
+  <div class="player-card amd">
+    <div class="player-header"><div class="player-icon">🔴</div><div><div class="player-name">AMD</div><div class="player-tag">MI300X/MI400 / 英伟达挑战者</div></div></div>
+    <div class="player-metrics">
+      <div class="pm-item"><div class="val">MI300X</div><div class="lab">AI加速器主力</div></div>
+      <div class="pm-item"><div class="val">MI400</div><div class="lab">下一代平台</div></div>
+      <div class="pm-item"><div class="val">持续</div><div class="lab">市场份额提升</div></div>
+      <div class="pm-item"><div class="val">竞争</div><div class="lab">对NVDA有效竞争</div></div>
+    </div>
+    <div class="player-impact"><strong>A股传导：</strong>AI芯片竞争加剧 → <strong>光模块需求</strong>（多供应商策略利好模块厂）+ <strong>HBM需求</strong>（与英伟达共享供应链）</div>
+  </div>
+  <div class="player-card tsmc">
+    <div class="player-header"><div class="player-icon">🟦</div><div><div class="player-name">台积电 TSMC</div><div class="player-tag">先进制程 / CoWoS产能核心</div></div></div>
+    <div class="player-metrics">
+      <div class="pm-item"><div class="val">11.5万片</div><div class="lab">CoWoS月产能目标</div></div>
+      <div class="pm-item"><div class="val">+64%</div><div class="lab">年底产能增长</div></div>
+      <div class="pm-item"><div class="val">59.5万片</div><div class="lab">NVDA年CoWoS需求</div></div>
+      <div class="pm-item"><div class="val">2nm</div><div class="lab">开始试生产</div></div>
+    </div>
+    <div class="player-impact"><strong>A股传导：</strong>CoWoS产能仍供不应求，OSAT外溢 → <strong>先进封装设备</strong>（北方华创/中微公司）+ <strong>封装基板</strong>（深南电路）+ <strong>光刻胶</strong>（南大光电/彤程新材）</div>
+  </div>
+  <div class="player-card sk">
+    <div class="player-header"><div class="player-icon">🟧</div><div><div class="player-name">三星 / SK海力士</div><div class="player-tag">HBM4竞赛 / 存储涨价核心</div></div></div>
+    <div class="player-metrics">
+      <div class="pm-item"><div class="val">54%</div><div class="lab">SK海力士HBM4市占(预)</div></div>
+      <div class="pm-item"><div class="val">$546亿</div><div class="lab">2026全球HBM市场</div></div>
+      <div class="pm-item"><div class="val">Q1+100%</div><div class="lab">三星DRAM同比涨幅</div></div>
+      <div class="pm-item"><div class="val">~4周</div><div class="lab">SK海力士库存水位</div></div>
+    </div>
+    <div class="player-impact"><strong>A股传导：</strong>HBM4扩产+存储涨价贯穿全年 → <strong>存储模组</strong>（德明利/佰维存储/江波龙）+ <strong>DRAM设计</strong>（兆易创新）+ <strong>封装基板</strong>（深南电路）</div>
+  </div>
+  <div class="player-card bytedance">
+    <div class="player-header"><div class="player-icon">🟦</div><div><div class="player-name">字节跳动</div><div class="player-tag">国内AI大厂 / 算力采购主力</div></div></div>
+    <div class="player-metrics">
+      <div class="pm-item"><div class="val">160亿</div><div class="lab">2026年AI支出(元)</div></div>
+      <div class="pm-item"><div class="val">+7%</div><div class="lab">同比增长</div></div>
+      <div class="pm-item"><div class="val">100亿</div><div class="lab">GPU采购预期(元)</div></div>
+      <div class="pm-item"><div class="val">70-80亿</div><div class="lab">芯片采购(元)</div></div>
+    </div>
+    <div class="player-impact"><strong>A股传导：</strong>国内AI算力需求 → <strong>光模块</strong>（中际旭创/新易盛）+ <strong>存储</strong>（佰维存储/兆易创新）+ <strong>PCB</strong>（沪电股份/深南电路）</div>
+  </div>
+</div>
+
+<!-- 产业链传导链条 -->
+<div class="chain-flow">
+  <h4>💡 产业链传导逻辑：海外CapEx → A股受益板块</h4>
+  <div class="chain-steps">
+    <div class="chain-step"><div class="step-title">NVIDIA $2159亿 / Google $1850亿</div><div class="step-desc">史上最大规模CapEx</div></div>
+    <span class="chain-arrow">→</span>
+    <div class="chain-step"><div class="step-title">AI芯片需求确认</div><div class="step-desc">+ CoWoS产能瓶颈缓解</div></div>
+    <span class="chain-arrow">→</span>
+    <div class="chain-step"><div class="step-title">三大需求爆发</div><div class="step-desc">光模块+HBM+设备</div></div>
+  </div>
+  <div class="chain-output">
+    <div class="chain-out-item">① 1.6T光模块（需求1400万只）→ 中际旭创/新易盛/天孚通信</div>
+    <div class="chain-out-item">② HBM4($546亿)+DRAM涨价 → 德明利/江波龙/佰维存储/兆易创新</div>
+    <div class="chain-out-item">③ CoWoS设备(11.5万片/月) → 北方华创/中微公司</div>
+    <div class="chain-out-item">④ 高端PCB/封装基板 → 沪电股份/深南电路</div>
+  </div>
+</div>
+
+<!-- ===== 专业投资人观点 ===== -->
+<h2 class="section-title"><span class="icon">💬</span> 专业投资人主流观点</h2>
+<div class="view-grid">
+  <div class="view-card">
+    <div class="view-header"><span style="font-size:1.3rem">💾</span><span style="font-size:1.05rem;font-weight:700;color:var(--accent5)">存储板块</span><span class="badge b-hot">业绩爆发期</span></div>
+    <div class="view-sides">
+      <div class="view-side bull"><h5>📈 看多观点</h5><ul><li>AI虹吸效应：HBM挤压传统DRAM产能</li><li>原厂控产策略持续，供给端约束明确</li><li>涨价周期贯穿2026，共识延至2027年底</li><li>德明利Q1净利31~36亿、佰维1-2月≈全年2倍</li></ul></div>
+      <div class="view-side bear"><h5>📉 看空/谨慎观点</h5><ul><li>周期见顶后回调幅度可能达30-50%</li><li>终端需求若不及预期，涨价可能提前结束</li><li>高估值已部分price in业绩预期</li><li>需警惕Q3-Q4需求拐点信号</li></ul></div>
+      <div class="view-divider"><div class="div-title">⚡ 核心分歧焦点</div><div class="div-text">涨价周期持续时间（乐观派看至2027年底，谨慎派看至2026年底）</div></div>
+    </div>
+  </div>
+  <div class="view-card">
+    <div class="view-header"><span style="font-size:1.3rem">🔌</span><span style="font-size:1.05rem;font-weight:700;color:var(--accent)">光模块板块</span><span class="badge b-up">景气度最高</span></div>
+    <div class="view-sides">
+      <div class="view-side bull"><h5>📈 看多观点</h5><ul><li>800G→1.6T切换加速，ASP大幅提升</li><li>CPO技术推进，硅光渗透率升至50-70%</li><li>中际旭创市占率45-50%，绝对龙头</li><li>多数机构预计2026-2027年景气持续</li></ul></div>
+      <div class="view-side bear"><h5>📉 看空/谨慎观点</h5><ul><li>1.6T切换节奏可能慢于预期</li><li>CPO长期可能替代可插拔光模块</li><li>二线厂商追赶可能压缩毛利率</li><li>地缘政治风险：美国可能限制对华采购</li></ul></div>
+      <div class="view-divider"><div class="div-title">⚡ 核心分歧焦点</div><div class="div-text">1.6T切换节奏与CPO长期替代风险的时间表</div></div>
+    </div>
+  </div>
+  <div class="view-card">
+    <div class="view-header"><span style="font-size:1.3rem">⚙️</span><span style="font-size:1.05rem;font-weight:700;color:var(--accent2)">芯片设备板块</span><span class="badge b-core">国产替代主线</span></div>
+    <div class="view-sides">
+      <div class="view-side bull"><h5>📈 看多观点</h5><ul><li>国产化率提升空间巨大（整体不足30%）</li><li>BIS管制推动国产替代加速</li><li>北方华创已进入全球前5，中微公司创新高</li><li>先进制程突破将打开全新市场</li></ul></div>
+      <div class="view-side bear"><h5>📉 看空/谨慎观点</h5><ul><li>国产替代速度可能慢于预期</li><li>与ASML/LAM等国际龙头技术差距仍大</li><li>先进制程设备突破难度大</li><li>若中美关系缓和，替代逻辑可能被削弱</li></ul></div>
+      <div class="view-divider"><div class="div-title">⚡ 核心分歧焦点</div><div class="div-text">国产替代速度与技术差距缩小的时间表</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 五大子板块投资逻辑 ===== -->
+<h2 class="section-title"><span class="icon">⚡</span> 五大子板块投资逻辑拆解</h2>
+<div class="grid-2" style="margin-bottom:24px">
+  <div class="sig s1">
+    <h4>存储芯片 — 超级涨价周期+AI虹吸+卖方市场（本轮最强主线）</h4>
+    <div class="meta">周期位置：加速上行 | SK海力士：涨价贯穿全年 | 景气度：极高</div>
+    <div class="row"><span class="lb">三星DRAM</span><span>Q1同比涨100%，Q2再涨30%（全品类）</span></div>
+    <div class="row"><span class="lb">TrendForce</span><span>Q2 DRAM合约价+58-63%，NAND+70-75% QoQ</span></div>
+    <div class="row"><span class="lb">HBM市场</span><span>2026全球$546亿(+58%)，SK海力士HBM4市占54%</span></div>
+    <div class="row"><span class="lb">德明利Q1</span><span>净利31.5~36.5亿，去年亏损→单季超全年4.5倍</span></div>
+    <div class="row"><span class="lb">佰维Q1</span><span>1-2月净利15~18亿，Q1预估20~24亿，百亿锁单锁供应</span></div>
+    <div class="row"><span class="lb">兆易DRAM</span><span>2026年向长鑫采购57亿(+483%)</span></div>
+    <div class="row"><span class="lb">终端传导</span><span>联想/戴尔/惠普涨价最高达20%</span></div>
+  </div>
+  <div class="sig s2">
+    <h4>光模块 — 1.6T需求暴增280%+Google/NVDA双轮驱动</h4>
+    <div class="meta">景气度：极高 | 高盛上调1.6T需求至1400万只 | 技术迭代：800G→1.6T</div>
+    <div class="row"><span class="lb">中际旭创</span><span>市占率45-50%，营收382亿/净利108亿，毛利42.6%</span></div>
+    <div class="row"><span class="lb">新易盛</span><span>净利润同比+231%-248%，增速最快</span></div>
+    <div class="row"><span class="lb">天孚通信</span><span>有源器件+91%，1.6T光引擎领航</span></div>
+    <div class="row"><span class="lb">1.6T需求</span><span>高盛上调至1400万只/年（较此前500万增280%）</span></div>
+    <div class="row"><span class="lb">CPO趋势</span><span>硅光渗透率升至50%-70%，长期路线明确</span></div>
+    <div class="row"><span class="lb">竞争格局</span><span>"易中天"三巨头合计盈利210-238亿元</span></div>
+  </div>
+  <div class="sig s3">
+    <h4>光刻胶 — 供给缺口+国产替代窗口期</h4>
+    <div class="meta">紧迫性：极高 | 大基金三期重点 | 4月3日板块上涨</div>
+    <div class="row"><span class="lb">日本减供</span><span>信越化学产能限制→KrF国内紧缺</span></div>
+    <div class="row"><span class="lb">ArF突破</span><span>南大光电唯一量产，Q1预增73%，订单排至年底</span></div>
+    <div class="row"><span class="lb">KrF龙头</span><span>彤程新材北京科华，ArF H1+54%</span></div>
+    <div class="row"><span class="lb">大基金</span><span>三期1600亿中~288亿投向光刻胶等材料</span></div>
+    <div class="row"><span class="lb">全流程</span><span>首条全链条高端光刻胶量产线落地</span></div>
+  </div>
+  <div class="sig s4">
+    <h4>PCB — 百亿级扩产卡位+AI算力拉动</h4>
+    <div class="meta">景气度：极高 | 2025年板块涨幅144% | 类半导体化</div>
+    <div class="row"><span class="lb">沪电股份</span><span>营收189亿(+42%)/净利38亿(+48%)/扩产123亿</span></div>
+    <div class="row"><span class="lb">深南电路</span><span>营收236亿(+32%)/净利33亿(+74%)/毛利+4pct</span></div>
+    <div class="row"><span class="lb">鹏鼎控股</span><span>343亿布局HDI/SLP/车载PCB</span></div>
+    <div class="row"><span class="lb">全球产值</span><span>2025年849亿美元（+15.4%），HDI+25.6%</span></div>
+  </div>
+</div>
+<div class="sig s5" style="margin-bottom:24px">
+  <h4>半导体设备/材料 — CoWoS扩产+BIS管制双驱动</h4>
+  <div class="meta">确定性：极高 | 政策+业绩双驱动 | CoWoS扩产11.5万片/月</div>
+  <div class="row"><span class="lb">北方华创</span><span>H1营收161亿/净利32亿，已进入全球前5</span></div>
+  <div class="row"><span class="lb">中微公司</span><span>2025年营收124亿创历史新高</span></div>
+  <div class="row"><span class="lb">台积电CoWoS</span><span>年底产能11.5万片/月（+64%），仍供不应求，拉动设备需求</span></div>
+  <div class="row"><span class="lb">鼎龙股份</span><span>Q1净利预增70%-84%，材料平台化</span></div>
+  <div class="row"><span class="lb">BIS管制</span><span>"明松暗紧"持续→国产替代加速</span></div>
+</div>
+
+<!-- ===== 二级市场TOP12标的 ===== -->
+<h2 class="section-title"><span class="icon">📈</span> 二级市场 · 12大核心标的深度拆解</h2>
+<div class="ins">
+  <strong>选股逻辑：</strong>在存储、光模块、PCB、光刻胶、设备五大子板块中，按照"<strong>业绩确定性 × 成长弹性 × 赛道景气度 × 估值合理性</strong>"四维框架，精选12只最具投资价值的标的。存储4只 + 光模块3只 + PCB 2只 + 光刻胶2只 + 设备1只。
+</div>
+
+<!-- TOP1 德明利 -->
+<div class="company-deep">
+  <div class="hd"><span class="badge b-hot">TOP 1 · 存储</span><h3>德明利</h3><span class="code">001309.SZ</span></div>
+  <div class="metrics">
+    <div class="metric"><div class="val">73~78亿</div><div class="lab">Q1营收预告(+483~523%)</div></div>
+    <div class="metric"><div class="val">31.5~36.5亿</div><div class="lab">Q1净利(去年亏损→暴增)</div></div>
+    <div class="metric"><div class="val">107.89亿</div><div class="lab">2025年营收(+126%)</div></div>
+    <div class="metric"><div class="val">70.58亿</div><div class="lab">存货金额(战略备货)</div></div>
+  </div>
+  <div class="logic"><h4>投资逻辑</h4><ul>
+    <li><strong>Q1业绩炸裂：</strong>预计净利31.5~36.5亿，去年同期亏损6909万，单季净利即超2025全年（6.88亿）的4.5~5.3倍。4月1日竞价涨停</li>
+    <li><strong>战略备货踩中涨价周期：</strong>2025年末存货达70.58亿元，NAND涨超100%/DRAM涨60~70%行情中，低价库存→高价出货，毛利率暴增</li>
+    <li><strong>全栈AI+存储转型：</strong>"主控芯片+固件算法+系统级集成"全栈能力，企业级SSD+DDR5 RDIMM产品线完善</li>
+    <li><strong>营收两年翻10倍：</strong>2023年Q3营收10亿→2025年Q3营收67亿→2026年Q1预告73~78亿</li>
+  </ul></div>
+  <div class="opp-risk">
+    <div class="opp"><h5>机会</h5><ul><li>涨价贯穿全年预期下，全年净利可能达80~120亿量级</li><li>企业级存储放量打开价值量天花板</li><li>战略备货策略若持续准确，盈利弹性远超同行</li><li>全栈AI存储方案在CFMS 2026亮相获认可</li></ul></div>
+    <div class="rsk"><h5>风险</h5><ul><li>存货70.58亿占比极高，跌价计提仅0.5%，价格反转将面临巨额减值</li><li>周期股属性极强，涨价见顶后业绩回落幅度极大</li><li>高管可能在高位减持</li><li>与佰维/江波龙消费级竞争加剧</li></ul></div>
+  </div>
+</div>
+
+<!-- TOP2 佰维存储 -->
+<div class="company-deep">
+  <div class="hd"><span class="badge b-hot">TOP 2 · 存储</span><h3>佰维存储</h3><span class="code">688525.SH</span></div>
+  <div class="metrics">
+    <div class="metric"><div class="val">15~18亿</div><div class="lab">1-2月净利润</div></div>
+    <div class="metric"><div class="val">20~24亿</div><div class="lab">Q1预估净利(+900~1100%)</div></div>
+    <div class="metric"><div class="val">113.02亿</div><div class="lab">2025年营收(+69%)</div></div>
+    <div class="metric"><div class="val">103亿合同</div><div class="lab">百亿锁单(‒15亿美元)</div></div>
+  </div>
+  <div class="logic"><h4>投资逻辑</h4><ul>
+    <li><strong>业绩加速度最猛：</strong>1-2月净利15~18亿已接近2025全年(8.53亿)两倍，Q1整体净利预估20~24亿，同比+900%~1100%</li>
+    <li><strong>百亿锁单锁定供应：</strong>签约15亿美元（约103亿人民币）合同锁定未来两年晋圆供应，实锤行业缺货</li>
+    <li><strong>AI新兴端侧爆发：</strong>2025年AI端侧业务爆发，新引擎打开增长空间</li>
+    <li><strong>全球传导受益：</strong>SK海力士HBM扩产→DRAM涨价→模组厂利润空间扩大</li>
+  </ul></div>
+  <div class="opp-risk">
+    <div class="opp"><h5>机会</h5><ul><li>Q1净划20~24亿，年化百亿级净利可能</li><li>百亿锁单锁定两年供应+封测一体化</li><li>企业级SSD放量打开第二增长曲线</li></ul></div>
+    <div class="rsk"><h5>风险</h5><ul><li>800亿+市值对应高增速已部分price in</li><li>存储周期见顶后回调幅度可能超50%</li><li>月度预告节奏异常需警惕</li></ul></div>
+  </div>
+</div>
+
+<!-- TOP3 江波龙 -->
+<div class="company-deep">
+  <div class="hd"><span class="badge b-hot">TOP 3 · 存储</span><h3>江波龙</h3><span class="code">301308.SZ</span></div>
+  <div class="metrics">
+    <div class="metric"><div class="val">225~230亿</div><div class="lab">2025年营收预告(+29~32%)</div></div>
+    <div class="metric"><div class="val">12.5~15.5亿</div><div class="lab">2025年净利(+151~211%)</div></div>
+    <div class="metric"><div class="val">4月28日</div><div class="lab">年报+Q1报同步披露</div></div>
+    <div class="metric"><div class="val">Lexar+FORESEE</div><div class="lab">双品牌全球化战略</div></div>
+  </div>
+  <div class="logic"><h4>投资逻辑</h4><ul>
+    <li><strong>存储模组"综合能力最强"：</strong>Lexar（消费级全球品牌）+FORESEE（企业级/车规级）双品牌，覆盖全场景，Lexar年复合增长32.48%</li>
+    <li><strong>自研主控芯片壁垒：</strong>UFS 4.1主控芯片已批量应用，国内少数同时掌握"主控+固件+模组"的企业</li>
+    <li><strong>车规存储先发优势：</strong>AEC-Q100认证，工作温域-40℃~105℃，已获多家车企定点</li>
+    <li><strong>4月28日双催化：</strong>同步披露年报+Q1报，Q1受益存储涨价，业绩预期乐观</li>
+  </ul></div>
+  <div class="opp-risk">
+    <div class="opp"><h5>机会</h5><ul><li>4月28日双催化，Q1超预期可能补涨</li><li>自研主控是真正的技术护城河</li><li>车规+企业级打开高毛利增量</li><li>Lexar海外品牌溢价</li></ul></div>
+    <div class="rsk"><h5>风险</h5><ul><li>高管1月拟套现8亿元，市场质疑</li><li>前三季度扣非净利仅4.79亿(同比-3.62%)</li><li>消费级毛利率较低，涨价红利弹性不如德明利/佰维</li></ul></div>
+  </div>
+</div>
+
+<!-- TOP4 兆易创新 -->
+<div class="company-deep">
+  <div class="hd"><span class="badge b-core">TOP 4 · 存储</span><h3>兆易创新</h3><span class="code">603986.SH</span></div>
+  <div class="metrics">
+    <div class="metric"><div class="val">92.03亿</div><div class="lab">2025年营收(+25%)</div></div>
+    <div class="metric"><div class="val">16.48亿</div><div class="lab">净利润(+49.47%)</div></div>
+    <div class="metric"><div class="val">57.11亿</div><div class="lab">2026年向长鑫采购DRAM</div></div>
+    <div class="metric"><div class="val">+483%</div><div class="lab">DRAM采购额同比增幅</div></div>
+  </div>
+  <div class="logic"><h4>投资逻辑</h4><ul>
+    <li><strong>国产DRAM设计龙头：</strong>与长鑫存储深度绑定，2026年DRAM采购跳增至57亿(+483%)，标志DRAM业务放量拐点</li>
+    <li><strong>涨价+放量双击：</strong>DRAM Q1涨90-95%叠加出货量级跃升，存储营收可能翻倍</li>
+    <li><strong>存储+MCU双主线：</strong>存储66.56亿(+26%)毛利率+2.57pct；MCU国内市占率领先</li>
+    <li><strong>在手订单56亿：</strong>锁定2026年业绩基本盘</li>
+  </ul></div>
+  <div class="opp-risk">
+    <div class="opp"><h5>机会</h5><ul><li>DRAM+483%→出货量级跃升</li><li>国产DRAM最纯正受益标的</li><li>MCU国产替代提供第二增长极</li></ul></div>
+    <div class="rsk"><h5>风险</h5><ul><li>存储价格波动影响毛利率</li><li>对长鑫依赖度高（单一供应商）</li><li>MCU市场价格战压力</li></ul></div>
+  </div>
+</div>
+
+<!-- TOP5 中际旭创 -->
+<div class="company-deep">
+  <div class="hd"><span class="badge b-hot">TOP 5 · 光模块</span><h3>中际旭创</h3><span class="code">300308.SZ</span></div>
+  <div class="metrics">
+    <div class="metric"><div class="val">45-50%</div><div class="lab">全球市占率</div></div>
+    <div class="metric"><div class="val">382.4亿</div><div class="lab">2025年营收(+60%)</div></div>
+    <div class="metric"><div class="val">108亿</div><div class="lab">净利润(+109%)</div></div>
+    <div class="metric"><div class="val">1.6T</div><div class="lab">已批量交付</div></div>
+  </div>
+  <div class="logic"><h4>投资逻辑</h4><ul>
+    <li><strong>全球光模块绝对霸主：</strong>市占率45-50%，连续三年全球出货量第一，800G硅光模块良率95%+</li>
+    <li><strong>盈利能力飞跃：</strong>毛利率34.65%→42.61%，产品结构持续向高端迁移，净利破百亿</li>
+    <li><strong>Google/NVDA双轮驱动：</strong>Google 1.6T需求高盛上调至1400万只+Blackwell/Rubin平台放量</li>
+    <li><strong>CPO布局领先：</strong>硅光渗透率50~70%趋势下的核心受益者</li>
+  </ul></div>
+  <div class="opp-risk">
+    <div class="opp"><h5>机会</h5><ul><li>1.6T放量→ASP和利润率继续提升</li><li>CPO技术储备全球领先</li><li>Google CapEx翻倍带来增量确定</li></ul></div>
+    <div class="rsk"><h5>风险</h5><ul><li>108亿净利对应PE较高需消化</li><li>地缘风险：对华光模块采购政策变化</li><li>新易盛等追赶可能压缩毛利率</li></ul></div>
+  </div>
+</div>
+
+<!-- TOP6 新易盛 -->
+<div class="company-deep">
+  <div class="hd"><span class="badge b-core">TOP 6 · 光模块</span><h3>新易盛</h3><span class="code">300502.SZ</span></div>
+  <div class="metrics">
+    <div class="metric"><div class="val">+231%~248%</div><div class="lab">2025年净利润增幅</div></div>
+    <div class="metric"><div class="val">全球前三</div><div class="lab">800G光模块出货</div></div>
+    <div class="metric"><div class="val">1.6T</div><div class="lab">已进入批量交付</div></div>
+    <div class="metric"><div class="val">增速最快</div><div class="lab">"易中天"中弹性领先</div></div>
+  </div>
+  <div class="logic"><h4>投资逻辑</h4><ul>
+    <li><strong>增速碾压同行：</strong>净利+231%-248%在"易中天"三巨头中排第一，弹性最大</li>
+    <li><strong>1.6T技术成熟：</strong>硅光方案技术成熟度高，已进入批量交付</li>
+    <li><strong>Google/NVDA双轮驱动：</strong>与头部云厂商深度绑定</li>
+    <li><strong>相对估值优势：</strong>市值小于中际旭创，PEG可能更优</li>
+  </ul></div>
+  <div class="opp-risk">
+    <div class="opp"><h5>机会</h5><ul><li>增速优势可能带来估值溢价</li><li>1.6T占比提升空间更大（基数效应）</li><li>CPO技术储备充足</li></ul></div>
+    <div class="rsk"><h5>风险</h5><ul><li>客户集中度较高</li><li>规模与中际旭创差距在产能紧缺时成劣势</li><li>地缘政治风险同样适用</li></ul></div>
+  </div>
+</div>
+
+<!-- TOP7 天孚通信 -->
+<div class="company-deep">
+  <div class="hd"><span class="badge b-core">TOP 7 · 光模块/器件</span><h3>天孚通信</h3><span class="code">300394.SZ</span></div>
+  <div class="metrics">
+    <div class="metric"><div class="val">+40%~60%</div><div class="lab">2025年净利润增幅</div></div>
+    <div class="metric"><div class="val">+90.95%</div><div class="lab">有源器件收入增幅</div></div>
+    <div class="metric"><div class="val">1.6T光引擎</div><div class="lab">核心产品方向</div></div>
+    <div class="metric"><div class="val">器件龙头</div><div class="lab">光模块上游核心供应商</div></div>
+  </div>
+  <div class="logic"><h4>投资逻辑</h4><ul>
+    <li><strong>光模块上游"卖水人"：</strong>做光引擎/无源器件，是光模块产业链的上游核心</li>
+    <li><strong>1.6T光引擎领航：</strong>有源器件收入+90.95%，直接受益800G→1.6T技术迭代</li>
+    <li><strong>壁垒更高：</strong>光器件精密制造壁垒高于模块组装，毛利率更稳定</li>
+    <li><strong>"易中天"中最稳：</strong>作为上游供应商，客户分散，受下游集中度风险较小</li>
+  </ul></div>
+  <div class="opp-risk">
+    <div class="opp"><h5>机会</h5><ul><li>1.6T迭代驱动有源器件持续高增</li><li>CPO趋势下光引擎价值量提升</li><li>客户分散提供业绩稳定性</li></ul></div>
+    <div class="rsk"><h5>风险</h5><ul><li>增速(40-60%)低于中际旭创/新易盛</li><li>上游器件价格可能受下游压价</li><li>CPO集成度提升可能改变格局</li></ul></div>
+  </div>
+</div>
+
+<!-- TOP8 沪电股份 -->
+<div class="company-deep">
+  <div class="hd"><span class="badge b-hot">TOP 8 · PCB</span><h3>沪电股份</h3><span class="code">002463.SZ</span></div>
+  <div class="metrics">
+    <div class="metric"><div class="val">189.45亿</div><div class="lab">2025年营收(+42%)</div></div>
+    <div class="metric"><div class="val">38.22亿</div><div class="lab">净利润(+48%)</div></div>
+    <div class="metric"><div class="val">36.91%</div><div class="lab">PCB毛利率(+1.06pct)</div></div>
+    <div class="metric"><div class="val">123亿</div><div class="lab">一月内扩产投资额</div></div>
+  </div>
+  <div class="logic"><h4>投资逻辑</h4><ul>
+    <li><strong>AI算力PCB绝对龙头：</strong>深度绑定核心算力客户，AI服务器与交换机PCB翻倍增长</li>
+    <li><strong>百亿级扩产卡位：</strong>55亿+68亿=123亿昆山高端PCB，2026下半年投产</li>
+    <li><strong>盈利能力持续改善：</strong>毛利率+1.06pct至36.91%，净利率+0.92pct至20.16%</li>
+    <li><strong>业绩逐季加速：</strong>Q2有望延续高增</li>
+  </ul></div>
+  <div class="opp-risk">
+    <div class="opp"><h5>机会</h5><ul><li>AI交换机PCB价值量持续提升</li><li>123亿扩产打开中期增长空间</li><li>PCB"类半导体化"技术壁垒提升</li></ul></div>
+    <div class="rsk"><h5>风险</h5><ul><li>2025年板块涨幅144%，短期获利回吐</li><li>123亿折旧压力2027年后显现</li><li>AI算力CapEx放缓则PCB弹性下降</li></ul></div>
+  </div>
+</div>
+
+<!-- TOP9 深南电路 -->
+<div class="company-deep">
+  <div class="hd"><span class="badge b-core">TOP 9 · PCB/封装基板</span><h3>深南电路</h3><span class="code">002916.SZ</span></div>
+  <div class="metrics">
+    <div class="metric"><div class="val">236.47亿</div><div class="lab">2025年营收(+32%)</div></div>
+    <div class="metric"><div class="val">32.76亿</div><div class="lab">净利润(+74.47%)</div></div>
+    <div class="metric"><div class="val">+4pct</div><div class="lab">PCB业务毛利率提升</div></div>
+    <div class="metric"><div class="val">IC载板</div><div class="lab">封装基板核心供应商</div></div>
+  </div>
+  <div class="logic"><h4>投资逻辑</h4><ul>
+    <li><strong>差异化定位：</strong>IC载板/封装基板领域独特优势，受益存储+先进封装双需求</li>
+    <li><strong>利润率飞跃：</strong>PCB毛利率提升近4个百分点，产品结构升级效果显著</li>
+    <li><strong>CoWoS/HBM拉动：</strong>封装基板受台积电CoWoS扩产直接受益</li>
+    <li><strong>数据中心+通信：</strong>数据中心、有线通信营收占比同比提升</li>
+  </ul></div>
+  <div class="opp-risk">
+    <div class="opp"><h5>机会</h5><ul><li>封装基板受益CoWoS/HBM趋势</li><li>净利+74%验证高端化转型成功</li><li>客户多元化降低单一风险</li></ul></div>
+    <div class="rsk"><h5>风险</h5><ul><li>IC载板与日韩竞争仍强</li><li>高端算力集中度不及沪电</li><li>国际IC载板价格竞争加剧</li></ul></div>
+  </div>
+</div>
+
+<!-- TOP10 彤程新材 -->
+<div class="company-deep">
+  <div class="hd"><span class="badge b-core">TOP 10 · 光刻胶</span><h3>彤程新材</h3><span class="code">603650.SH</span></div>
+  <div class="metrics">
+    <div class="metric"><div class="val">KrF龙头</div><div class="lab">国内仅有量产企业</div></div>
+    <div class="metric"><div class="val">H1+30%+</div><div class="lab">半年度业绩增幅</div></div>
+    <div class="metric"><div class="val">ArF +54%</div><div class="lab">H1半导体光刻胶增速</div></div>
+    <div class="metric"><div class="val">46-49x</div><div class="lab">2026E PE估值</div></div>
+  </div>
+  <div class="logic"><h4>投资逻辑</h4><ul>
+    <li><strong>KrF紧缺红利：</strong>旗下北京科华是国内仅有KrF光刻胶量产企业，信越产能限制后直接受益</li>
+    <li><strong>ArF+EUV布局：</strong>ArF H1销售1.28亿(+54%)，布局EUV封装胶卡位最高端</li>
+    <li><strong>双轮驱动：</strong>橡胶助剂提供稳定现金流，电子材料占比快速提升至26.69%</li>
+    <li><strong>显示光刻胶稳健：</strong>显示光刻胶H1营收1.80亿(+13.6%)，国内市占率提升</li>
+  </ul></div>
+  <div class="opp-risk">
+    <div class="opp"><h5>机会</h5><ul><li>日本减供窗口期可能持续2-3年</li><li>ArF放量后收入结构质变→估值重估</li><li>大基金三期重点支持方向</li></ul></div>
+    <div class="rsk"><h5>风险</h5><ul><li>电子材料仍处投入期，利润率承压</li><li>橡胶助剂受原材料波动</li><li>日本恢复供应则窗口缩短</li></ul></div>
+  </div>
+</div>
+
+<!-- TOP11 南大光电 -->
+<div class="company-deep">
+  <div class="hd"><span class="badge b-new">TOP 11 · 光刻胶</span><h3>南大光电</h3><span class="code">300346.SZ</span></div>
+  <div class="metrics">
+    <div class="metric"><div class="val">36.60亿</div><div class="lab">2025年营收(+9.66%)</div></div>
+    <div class="metric"><div class="val">7.20亿</div><div class="lab">净利润(+38.32%)</div></div>
+    <div class="metric"><div class="val">Q1预增73%</div><div class="lab">2026年一季度净利润</div></div>
+    <div class="metric"><div class="val">ArF唯一</div><div class="lab">国内唯一量产ArF光刻胶</div></div>
+  </div>
+  <div class="logic"><h4>投资逻辑</h4><ul>
+    <li><strong>ArF独一无二：</strong>国内唯一实现ArF光刻胶量产，已进入中芯国际、长江存储供应链</li>
+    <li><strong>2026年业绩加速：</strong>Q1预增73%，光刻胶收入占比升至32%，订单排至年底</li>
+    <li><strong>三大业务协同：</strong>ArF光刻胶+电子特气（全球第一梯队）+MO源（全球领先）</li>
+    <li><strong>产能仍有空间：</strong>50吨/年尚未满产，产能利用率提升直接拉动利润</li>
+  </ul></div>
+  <div class="opp-risk">
+    <div class="opp"><h5>机会</h5><ul><li>ArF是国产替代"皇冠上的明珠"</li><li>2026年光刻胶收入预计达3亿+</li><li>电子特气+MO源提供安全垫</li></ul></div>
+    <div class="rsk"><h5>风险</h5><ul><li>光刻胶绝对收入仍小(~3亿/36.6亿)</li><li>ArF大规模放量仍需时间</li><li>高端光刻胶客户验证周期长</li></ul></div>
+  </div>
+</div>
+
+<!-- TOP12 北方华创 -->
+<div class="company-deep">
+  <div class="hd"><span class="badge b-new">TOP 12 · 设备</span><h3>北方华创</h3><span class="code">002371.SZ</span></div>
+  <div class="metrics">
+    <div class="metric"><div class="val">全球前5</div><div class="lab">半导体设备排名</div></div>
+    <div class="metric"><div class="val">161亿+</div><div class="lab">2025年H1营收</div></div>
+    <div class="metric"><div class="val">32亿</div><div class="lab">H1净利润</div></div>
+    <div class="metric"><div class="val">全覆盖</div><div class="lab">刻蚀/薄膜/清洗设备</div></div>
+  </div>
+  <div class="logic"><h4>投资逻辑</h4><ul>
+    <li><strong>国产半导体设备绝对龙头：</strong>覆盖刻蚀、薄膜沉积、清洗、炉管等核心环节，H1净利超越中芯国际</li>
+    <li><strong>BIS管制最大受益者：</strong>出口管制→晶圆厂转向国产设备，北方华创作为最全面平台直接受益</li>
+    <li><strong>台积电CoWoS扩产拉动：</strong>年底11.5万片/月(+64%)，仍供不应求，先进封装设备需求激增</li>
+    <li><strong>底仓属性：</strong>半导体国产替代最核心标的，适合长期持有</li>
+  </ul></div>
+  <div class="opp-risk">
+    <div class="opp"><h5>机会</h5><ul><li>设备国产化率不足30%，巨大提升空间</li><li>先进制程突破将打开全新市场</li><li>年报/Q1报业绩确认窗口</li></ul></div>
+    <div class="rsk"><h5>风险</h5><ul><li>PE偏高需持续高增速消化</li><li>与ASML/LAM仍有代差</li><li>中美缓和可能弱化替代逻辑</li></ul></div>
+  </div>
+</div>
+
+<!-- ===== 二级市场组合策略 ===== -->
+<h2 class="section-title"><span class="icon">🧭</span> 二级市场组合策略与操作节奏</h2>
+<div class="grid-3">
+  <div class="sig s1">
+    <h4>核心仓位 50%</h4>
+    <div class="meta">高确定性+强业绩支撑+弹性最大</div>
+    <div class="row"><span class="lb">存储</span><span>德明利 + 佰维存储</span></div>
+    <div class="row"><span class="lb">光模块</span><span>中际旭创</span></div>
+    <div class="row"><span class="lb">PCB</span><span>沪电股份</span></div>
+    <div class="row"><span class="lb">光刻胶</span><span>彤程新材</span></div>
+    <div class="row"><span class="lb">设备</span><span>北方华创</span></div>
+  </div>
+  <div class="sig s3">
+    <h4>成长仓位 30%</h4>
+    <div class="meta">弹性大+赛道景气+技术壁垒</div>
+    <div class="row"><span class="lb">存储</span><span>江波龙 + 兆易创新</span></div>
+    <div class="row"><span class="lb">光模块</span><span>新易盛</span></div>
+    <div class="row"><span class="lb">PCB</span><span>深南电路</span></div>
+    <div class="row"><span class="lb">光刻胶</span><span>南大光电</span></div>
+  </div>
+  <div class="sig s5">
+    <h4>弹性仓位 20%</h4>
+    <div class="meta">事件催化+低位机会+上游卖水人</div>
+    <div class="row"><span class="lb">光器件</span><span>天孚通信</span></div>
+    <div class="row"><span class="lb">机动</span><span>根据Q2事件灵活调整</span></div>
+  </div>
+</div>
+
+<div class="card" style="margin-top:20px">
+  <h3>Q2操作节奏</h3>
+  <div class="table-wrap"><table>
+    <tr><th>时间</th><th>操作重点</th><th>核心标的</th><th>催化事件</th></tr>
+    <tr><td><strong>4月上旬</strong></td><td>一季报预告标的抢占</td><td>德明利(Q1净利31~36亿)、南大光电(预增73%)、鼎龙股份(预增70-84%)</td><td>清明后首个交易日，存储情绪延续</td></tr>
+    <tr><td><strong>4月中下旬</strong></td><td>年报密集披露精选</td><td>中际旭创、兆易创新、北方华创</td><td>筛选真正超预期标的</td></tr>
+    <tr><td><strong>4月28日</strong></td><td>江波龙双报催化</td><td>江波龙（年报+Q1报同步披露）</td><td>Q1存储涨价红利验证</td></tr>
+    <tr><td><strong>5月</strong></td><td>Q2合约价+1.6T数据</td><td>佰维存储、新易盛、天孚通信</td><td>存储Q2涨价幅度+光模块出货量</td></tr>
+    <tr><td><strong>6月</strong></td><td>SEMICON China</td><td>北方华创、彤程新材、沪电股份、深南电路</td><td>新品/订单/政策催化</td></tr>
+  </table></div>
+</div>
+
+<!-- ===== 一级市场 ===== -->
+<h2 class="section-title"><span class="icon">🏦</span> 一级市场 · 5大方向系统分析</h2>
+<div class="ins">
+  <strong>一级市场核心判断：</strong>2026年Q1半导体一级市场融资热度不减（1月13起重点融资），<strong>AI算力芯片方向单笔金额最大（最高30亿）</strong>，设备赛道频次最高。最具价值机会：<strong>①Pre-IPO设备标的（退出最确定）②存储产业链上市融资（稀缺性驱动）③光刻胶/先进封装上游材料（壁垒最高的蓝海）</strong>。
+</div>
+
+<!-- 一级TOP1 -->
+<div class="company-deep">
+  <div class="hd"><span class="badge b-hot">一级市场 TOP 1</span><h3>悦芯科技 — 半导体ATE测试设备</h3></div>
+  <div class="metrics">
+    <div class="metric"><div class="val">Pre-IPO</div><div class="lab">融资阶段</div></div>
+    <div class="metric"><div class="val">超12亿元</div><div class="lab">融资金额</div></div>
+    <div class="metric"><div class="val">中微+大基金</div><div class="lab">领投方</div></div>
+    <div class="metric"><div class="val">IPO清晰</div><div class="lab">退出路径</div></div>
+  </div>
+  <div class="logic"><h4>投资逻辑</h4><ul>
+    <li><strong>赛道稀缺：</strong>半导体ATE被泰瑞达/爱德万垄断，国产替代率极低</li>
+    <li><strong>基石背景极强：</strong>中微公司（A股设备龙头）+国家产业基金联合领投</li>
+    <li><strong>下游需求明确：</strong>存储扩产+逻辑扩产→测试设备同步增长</li>
+    <li><strong>退出确定性高：</strong>IPO路径清晰，预期1.5~3x / 1~2年</li>
+  </ul></div>
+</div>
+
+<!-- 一级TOP2 -->
+<div class="company-deep">
+  <div class="hd"><span class="badge b-hot">一级市场 TOP 2</span><h3>长鑫存储产业链 — 国产DRAM</h3></div>
+  <div class="metrics">
+    <div class="metric"><div class="val">上市融资在即</div><div class="lab">阶段</div></div>
+    <div class="metric"><div class="val">预计百亿级</div><div class="lab">融资规模</div></div>
+    <div class="metric"><div class="val">DRAM唯一</div><div class="lab">国产DRAM量产</div></div>
+    <div class="metric"><div class="val">极稀缺</div><div class="lab">战略级标的</div></div>
+  </div>
+  <div class="logic"><h4>投资逻辑</h4><ul>
+    <li><strong>国产DRAM唯一：</strong>中国大陆唯一量产DRAM企业，战略稀缺性无与伦比</li>
+    <li><strong>存储涨价直接受益：</strong>兆易创新采购+483%至57亿，验证产能快速放量</li>
+    <li><strong>上市预期：</strong>券商预测2026年上市融资在即，战略配售极具吸引力</li>
+    <li><strong>国家战略级标的：</strong>大基金持续加码</li>
+  </ul></div>
+</div>
+
+<!-- 一级TOP3 -->
+<div class="company-deep">
+  <div class="hd"><span class="badge b-core">一级市场 TOP 3</span><h3>高端光刻胶上游材料 — PAG/树脂单体</h3></div>
+  <div class="metrics">
+    <div class="metric"><div class="val">A轮～B轮</div><div class="lab">典型阶段</div></div>
+    <div class="metric"><div class="val">极低</div><div class="lab">国产化率</div></div>
+    <div class="metric"><div class="val">日本垄断</div><div class="lab">竞争格局</div></div>
+    <div class="metric"><div class="val">5-10x</div><div class="lab">预期回报（3-5年）</div></div>
+  </div>
+  <div class="logic"><h4>投资逻辑</h4><ul>
+    <li><strong>最佳窗口期：</strong>下游ArF/KrF量产突破→上游PAG/树脂需求爆发，但国产供应几乎为零</li>
+    <li><strong>壁垒高+玩家少=蓝海：</strong>纯度>99.99%，全球仅少数日本企业掌握</li>
+    <li><strong>客户导入确定：</strong>南大光电/彤程新材有强烈国产化原材料需求</li>
+  </ul></div>
+</div>
+
+<!-- 一级TOP4 -->
+<div class="company-deep">
+  <div class="hd"><span class="badge b-core">一级市场 TOP 4</span><h3>先进封装设备 — CoWoS/HBM产业链</h3></div>
+  <div class="metrics">
+    <div class="metric"><div class="val">B轮～C轮</div><div class="lab">典型阶段</div></div>
+    <div class="metric"><div class="val">极高</div><div class="lab">景气度</div></div>
+    <div class="metric"><div class="val">国产化低</div><div class="lab">直写光刻/键合设备</div></div>
+    <div class="metric"><div class="val">3-8x</div><div class="lab">预期回报（2-4年）</div></div>
+  </div>
+  <div class="logic"><h4>投资逻辑</h4><ul>
+    <li><strong>AI→封装→设备：</strong>CoWoS-L/HBM封装需求爆发，设备供不应求</li>
+    <li><strong>台积电CoWoS扩产：</strong>年底13万片/月(+73%)，设备需求增长可见3-5年</li>
+    <li><strong>细分明确：</strong>直写光刻/熔融键合/激光剥离等国产化率极低</li>
+  </ul></div>
+</div>
+
+<!-- 一级TOP5 -->
+<div class="company-deep">
+  <div class="hd"><span class="badge b-new">一级市场 TOP 5</span><h3>EDA/IP设计工具 — 整合并购加速</h3></div>
+  <div class="metrics">
+    <div class="metric"><div class="val">B轮～Pre-IPO</div><div class="lab">典型阶段</div></div>
+    <div class="metric"><div class="val">50+企业</div><div class="lab">国内EDA公司</div></div>
+    <div class="metric"><div class="val"><10%</div><div class="lab">全球市场份额</div></div>
+    <div class="metric"><div class="val">3-6x</div><div class="lab">预期回报（2-3年）</div></div>
+  </div>
+  <div class="logic"><h4>投资逻辑</h4><ul>
+    <li><strong>最"卡脖子"环节：</strong>BIS管制下断供风险最大，替代紧迫性最高</li>
+    <li><strong>整合加速：</strong>芯华章收购瞬曜电子，行业从分散走向集中</li>
+    <li><strong>政策最强：</strong>国家战略最高优先级方向之一</li>
+  </ul></div>
+</div>
+
+<div class="card" style="margin-top:20px">
+  <h3>一级市场布局优先级总览</h3>
+  <div class="table-wrap"><table>
+    <tr><th>优先级</th><th>标的/赛道</th><th>投资策略</th><th>预期回报</th><th>关键判断标准</th></tr>
+    <tr><td><span class="badge b-hot">P0 立即</span></td><td>悦芯科技（Pre-IPO）</td><td>跟投/直投，争取份额</td><td>1.5-3x / 1-2年</td><td>IPO进度、客户验证</td></tr>
+    <tr><td><span class="badge b-hot">P0 立即</span></td><td>长鑫存储产业链</td><td>战略配售/关联投资</td><td>2-4x / 1-3年</td><td>上市时间表、DRAM产能</td></tr>
+    <tr><td><span class="badge b-core">P1 重点</span></td><td>光刻胶上游材料</td><td>A/B轮领投，绑定下游</td><td>5-10x / 3-5年</td><td>产品纯度、下游验证</td></tr>
+    <tr><td><span class="badge b-core">P1 重点</span></td><td>先进封装设备</td><td>B/C轮参投</td><td>3-8x / 2-4年</td><td>CoWoS订单、产线验证</td></tr>
+    <tr><td><span class="badge b-new">P2 关注</span></td><td>EDA/IP设计工具</td><td>并购基金/战略入股</td><td>3-6x / 2-3年</td><td>全流程能力、头部客户</td></tr>
+  </table></div>
+</div>
+
+<!-- ===== 完整风险矩阵 ===== -->
+<h2 class="section-title"><span class="icon">⚠️</span> 完整风险矩阵</h2>
+<div class="grid-2">
+  <div class="card"><h3>宏观/政策风险</h3>
+    <div class="risk"><div class="lv h">高</div><div class="dt"><strong>中美关税剧烈波动：</strong>特朗普政府关税可能超130%，消费电子首当其冲。<br><em>应对：配置内需驱动（国产替代）标的为主</em></div></div>
+    <div class="risk"><div class="lv h">高</div><div class="dt"><strong>BIS管制再升级：</strong>AI芯片出口管制可能扩展至全球。<br><em>应对：管制越严→国产替代越确定，利好设备/材料</em></div></div>
+    <div class="risk"><div class="lv h">高</div><div class="dt"><strong>全球CapEx波动：</strong>NVIDIA/Google若下调资本开支，光模块/存储需求直接受损。<br><em>应对：跟踪季度CapEx指引，设置止盈线</em></div></div>
+    <div class="risk"><div class="lv m">中</div><div class="dt"><strong>美联储利率政策：</strong>降息节奏慢于预期，全球科技股承压。<br><em>应对：聚焦有业绩支撑的标的</em></div></div>
+  </div>
+  <div class="card"><h3>行业/周期风险</h3>
+    <div class="risk"><div class="lv h">高</div><div class="dt"><strong>存储涨价见顶：</strong>若Q3终端需求不及预期，存储板块面临30-50%回调。<br><em>应对：存储仓位设置止盈线，跟踪月度价格</em></div></div>
+    <div class="risk"><div class="lv h">高</div><div class="dt"><strong>国内AI厂商采购变化：</strong>字节跳动等若下调AI支出，国内需求承压。<br><em>应对：关注国内云厂商CAPEX指引</em></div></div>
+    <div class="risk"><div class="lv m">中</div><div class="dt"><strong>PCB扩产过度：</strong>400亿+扩产2027年后可能导致供给过剩。<br><em>应对：聚焦有技术壁垒的高端龙头</em></div></div>
+    <div class="risk"><div class="lv m">中</div><div class="dt"><strong>光模块竞争加剧：</strong>二线厂商追赶可能压缩毛利率。<br><em>应对：重点配置1.6T先发优势的一线龙头</em></div></div>
+  </div>
+  <div class="card"><h3>标的/个股风险</h3>
+    <div class="risk"><div class="lv m">中</div><div class="dt"><strong>德明利存货风险：</strong>70.58亿存货/跌价仅计提0.5%，价格反转将面临巨额减值。<br><em>应对：跟踪月度存储价格数据</em></div></div>
+    <div class="risk"><div class="lv m">中</div><div class="dt"><strong>江波龙高管减持：</strong>1月拟套现8亿元。<br><em>应对：关注4/28年报质量与Q1表现</em></div></div>
+    <div class="risk"><div class="lv m">中</div><div class="dt"><strong>光刻胶放量不及预期：</strong>ArF收入仍小(~3亿)。<br><em>应对：南大光电+彤程新材分散配置</em></div></div>
+    <div class="risk"><div class="lv l">低</div><div class="dt"><strong>日本恢复供应：</strong>KrF替代窗口缩短风险，短期概率极低。</div></div>
+  </div>
+  <div class="card"><h3>一级市场特有风险</h3>
+    <div class="risk"><div class="lv m">中</div><div class="dt"><strong>IPO政策变化：</strong>科创板审核节奏可能收紧。<br><em>应对：优选基石投资人背景强的项目</em></div></div>
+    <div class="risk"><div class="lv m">中</div><div class="dt"><strong>估值泡沫：</strong>Pre-IPO轮一二级价差收窄。<br><em>应对：严格评估估值倍数，对标已上市可比公司</em></div></div>
+    <div class="risk"><div class="lv l">低</div><div class="dt"><strong>技术路线失败：</strong>光刻胶上游/封装设备已有明确下游需求验证。</div></div>
+  </div>
+</div>
+
+<!-- ===== 核心结论 ===== -->
+<h2 class="section-title"><span class="icon">🎯</span> 核心结论与行动指南</h2>
+<div class="ins">
+  <p><strong>全球产业链核心变化：</strong>NVIDIA FY2026全年营收$2159亿(+65%)、Q4单季$681亿创纪录、FY2027Q1指引$780亿 + Alphabet CapEx近翻倍至$1850亿 + <strong>台积电CoWoS年底+64%仍供不应求</strong> → 光模块/存储/设备三大板块景气度再确认。三星DRAM Q2再涨30%、TrendForce预计Q2 DRAM+58-63%，存储涨价周期看至2027年底。</p>
+  <br>
+  <p><strong>二级市场12大标的（按Q2爆发力排序）：</strong></p>
+  <p>① <strong>德明利</strong>（Q1净利31~36亿，存储弹性之王）→ ② <strong>佰维存储</strong>（Q1预估20~24亿，百亿锁单锁供应）→ ③ <strong>江波龙</strong>（双品牌+自研主控，4/28催化）→ ④ <strong>兆易创新</strong>（DRAM+483%，长鑫最纯正标的）→ ⑤ <strong>中际旭创</strong>（光模块霸主，净利108亿）→ ⑥ <strong>新易盛</strong>（增速最快+231~248%）→ ⑦ <strong>天孚通信</strong>（光引擎卖水人）→ ⑧ <strong>沪电股份</strong>（AI PCB+123亿扩产）→ ⑨ <strong>深南电路</strong>（封装基板+净利+74%）→ ⑩ <strong>彤程新材</strong>（KrF紧缺红利）→ ⑪ <strong>南大光电</strong>（ArF唯一，Q1+73%）→ ⑫ <strong>北方华创</strong>（设备底仓）</p>
+  <br>
+  <p><strong>一级市场5大方向：</strong>① 悦芯科技Pre-IPO → ② 长鑫存储上市 → ③ 光刻胶上游材料 → ④ 先进封装设备 → ⑤ EDA/IP</p>
+  <br>
+  <p><strong class="red">Q2最核心判断：</strong>存储芯片是本轮<strong class="red">弹性最大、确定性最高</strong>的主线 — 三星DRAM Q1同比涨100%、Q2再涨30%，SK海力士称"涨价贯穿全年"、库存仅~4周，HBM4市场规模$546亿。<strong>德明利/佰维存储/江波龙/兆易创新</strong>构成存储四剑客，业绩爆发力：德明利 > 佰维 > 兆易 > 江波龙（待4/28验证）。</p>
+  <br>
+  <p><strong class="warn">关键提醒：</strong>①存储股周期性极强，需严格设置止盈线；②德明利70亿存货是双刃剑，涨价时暴赚、跌价时巨亏；③江波龙高管减持+前三季度扣非下滑需4/28验证；④关注三星Q3进一步涨价意愿及终端需求承受能力；⑤4月初板块轮动爆发后需警惕短线获利盘。</p>
+</div>
+
+<!-- ===== 数据来源 ===== -->
+<div class="data-sources">
+  <h4>📚 数据来源</h4>
+  <div class="source-grid">
+    <div class="source-item">NVIDIA Investor Relations — Q2 FY2026 Earnings</div>
+    <div class="source-item">Google/Alphabet IR — 2026 CapEx Guidance</div>
+    <div class="source-item">TSMC 台积电 — CoWoS Capacity Planning</div>
+    <div class="source-item">SK Hynix — HBM4 Market Share & Roadmap</div>
+    <div class="source-item">Goldman Sachs — 1.6T光模块需求预测</div>
+    <div class="source-item">WSTS — Global Semiconductor Market Forecast</div>
+    <div class="source-item">TrendForce — 存储价格跟踪数据</div>
+    <div class="source-item">CFM闪存市场 — 存储价格数据</div>
+    <div class="source-item">Morgan Stanley — CoWoS产能预测</div>
+    <div class="source-item">Counterpoint Research — HBM4市场份额预测</div>
+    <div class="source-item">中信证券、爱建证券 — 行业研究报告</div>
+    <div class="source-item">东方财富、证券时报 — 实时行情与市场数据</div>
+    <div class="source-item">21世纪经济报道、第一财经 — 产业新闻</div>
+  </div>
+</div>
+
+</div>
+
+<div class="footer" id="reportFooter">
+  <p>半导体产业投研深度报告 · 实时行情数据由东方财富提供 · 4月9日更新</p>
+  <p>数据来源：NVIDIA IR、Alphabet IR、TSMC、SK Hynix、Samsung、WSTS、TrendForce、Goldman Sachs、Morgan Stanley、Counterpoint、中信证券、爱建证券、东方财富、CFM闪存市场等</p>
+  <p>本报告基于公开信息整理，仅供投资参考，不构成投资建议</p>
+</div>
+
+<script>
+// ===== 12大核心标的 + 指数 + 板块 =====
+const STOCKS = [
+  {secid:'0.001309', code:'001309', name:'德明利', tag:'存储'},
+  {secid:'1.688525', code:'688525', name:'佰维存储', tag:'存储'},
+  {secid:'0.301308', code:'301308', name:'江波龙', tag:'存储'},
+  {secid:'1.603986', code:'603986', name:'兆易创新', tag:'存储'},
+  {secid:'0.300308', code:'300308', name:'中际旭创', tag:'光模块'},
+  {secid:'0.300502', code:'300502', name:'新易盛', tag:'光模块'},
+  {secid:'0.300394', code:'300394', name:'天孚通信', tag:'光模块'},
+  {secid:'0.002463', code:'002463', name:'沪电股份', tag:'PCB'},
+  {secid:'0.002916', code:'002916', name:'深南电路', tag:'PCB'},
+  {secid:'1.603650', code:'603650', name:'彤程新材', tag:'光刻胶'},
+  {secid:'0.300346', code:'300346', name:'南大光电', tag:'光刻胶'},
+  {secid:'0.002371', code:'002371', name:'北方华创', tag:'设备'},
+];
+const INDICES = [
+  {secid:'1.000001', name:'上证指数'},
+  {secid:'0.399006', name:'创业板指'},
+];
+const SECTORS = [
+  {code:'90.BK1036', name:'半导体'},
+  {code:'90.BK0474', name:'存储芯片'},
+  {code:'90.BK1159', name:'光模块'},
+];
+let autoTimer = null, prevPrices = {}, cbCounter = 0;
+
+function updateDate() {
+  const now = new Date();
+  const y=now.getFullYear(), m=now.getMonth()+1, d=now.getDate();
+  const w=['日','一','二','三','四','五','六'][now.getDay()];
+  const h=now.getHours(), mi=String(now.getMinutes()).padStart(2,'0');
+  document.getElementById('heroDateText').textContent = `每日更新 · ${y}年${m}月${d}日 周${w}`;
+  document.title = `半导体产业投研深度报告 | ${y}年${m}月${d}日`;
+  // Update footer
+  const fp = document.querySelectorAll('#reportFooter p');
+  if(fp[0]) fp[0].textContent = `半导体产业投研深度报告 · ${y}年${m}月${d}日 · 每日更新`;
+  return (w!=='六'&&w!=='日')&&((h===9&&parseInt(mi)>=30)||(h>=10&&h<11)||(h===11&&parseInt(mi)<=30)||(h>=13&&h<15));
+}
+
+function jsonp(url) {
+  return new Promise((resolve, reject) => {
+    const cbName = '_emcb_' + (++cbCounter) + '_' + Date.now();
+    const timeout = setTimeout(() => { cleanup(); reject(new Error('timeout')); }, 8000);
+    function cleanup() { clearTimeout(timeout); delete window[cbName]; const s=document.getElementById(cbName); if(s) s.remove(); }
+    window[cbName] = (data) => { cleanup(); resolve(data); };
+    const script = document.createElement('script');
+    script.id = cbName;
+    script.src = url + (url.includes('?')?'&':'?') + 'cb=' + cbName + '&_=' + Date.now();
+    script.onerror = () => { cleanup(); reject(new Error('load error')); };
+    document.head.appendChild(script);
+  });
+}
+
+async function fetchStocks() {
+  const secids = STOCKS.map(s=>s.secid).join(',');
+  try {
+    const data = await jsonp(`https://push2.eastmoney.com/api/qt/ulist.np/get?fltt=2&invt=2&fields=f2,f3,f4,f6,f12,f13,f14,f15,f16,f17,f18&secids=${secids}`);
+    if(data?.data?.diff) return data.data.diff;
+  } catch(e) { console.warn('股票数据获取失败:', e); }
+  return null;
+}
+async function fetchIndices() {
+  const secids = INDICES.map(s=>s.secid).join(',');
+  try {
+    const data = await jsonp(`https://push2.eastmoney.com/api/qt/ulist.np/get?fltt=2&invt=2&fields=f2,f3,f4,f12,f14&secids=${secids}`);
+    if(data?.data?.diff) return data.data.diff;
+  } catch(e) {} return null;
+}
+async function fetchSectors() {
+  const results = [];
+  for(const sec of SECTORS) {
+    try {
+      const data = await jsonp(`https://push2.eastmoney.com/api/qt/stock/get?fltt=2&invt=2&fields=f43,f170,f169,f58&secid=${sec.code}`);
+      if(data?.data) results.push({name:sec.name, chg:data.data.f170});
+    } catch(e) {}
+  }
+  return results;
+}
+
+function renderIndices(idxData, sectorData) {
+  const el = document.getElementById('idxRow'); let html = '';
+  if(idxData) idxData.forEach((item,i) => {
+    const name=INDICES[i]?.name||item.f14, val=item.f2, chg=item.f3;
+    if(val && val!=='-') { const cls=chg>0?'up':chg<0?'dn':''; const sign=chg>0?'+':'';
+      html += `<div class="idx-item"><span class="idx-name">${name}</span><span class="idx-val ${cls}">${val} ${sign}${chg}%</span></div>`; }
+  });
+  if(sectorData) sectorData.forEach(s => {
+    if(s.chg===undefined||s.chg==='-') return;
+    const cls=s.chg>0?'up':s.chg<0?'dn':''; const sign=s.chg>0?'+':'';
+    html += `<div class="idx-item"><span class="idx-name">${s.name}</span><span class="idx-val ${cls}">${sign}${s.chg}%</span></div>`;
+  });
+  el.innerHTML = html || '<span style="color:var(--text-muted);font-size:.75rem">指数数据暂不可用</span>';
+}
+
+function renderStocks(stockData) {
+  const el = document.getElementById('tickerGrid');
+  if(!stockData?.length) { el.innerHTML = '<div class="live-loading">行情数据暂不可用，请稍后刷新</div>'; return; }
+  let html = '';
+  stockData.forEach((item, i) => {
+    const cfg=STOCKS[i], price=item.f2, chgPct=item.f3, vol=item.f6, high=item.f15, low=item.f16;
+    if(price==='-'||price==null) { html+=`<div class="tick"><div class="tk-name">${cfg.tag}·${cfg.name} ${cfg.code}</div><div class="tk-row"><span class="tk-price" style="color:var(--text-muted)">停牌/休市</span></div></div>`; return; }
+    const cls=chgPct>0?'up':chgPct<0?'dn':'flat', sign=chgPct>0?'+':'';
+    const prevP=prevPrices[cfg.code], flashCls=(prevP!==undefined&&prevP!==price)?' flash':'';
+    prevPrices[cfg.code]=price;
+    const volStr=vol?(vol>=1e8?(vol/1e8).toFixed(2)+'亿':(vol/1e4).toFixed(0)+'万'):'--';
+    html+=`<div class="tick ${cls}${flashCls}"><div class="tk-name">${cfg.tag}·${cfg.name} ${cfg.code}</div><div class="tk-row"><span class="tk-price ${cls}">${price}</span><span class="tk-chg ${cls}">${sign}${chgPct}%</span></div><div class="tk-extra"><span>成交${volStr}</span><span>高${high||'--'} 低${low||'--'}</span></div></div>`;
+  });
+  el.innerHTML = html;
+}
+
+function updateStatus(success) {
+  const dot=document.getElementById('statusDot'), txt=document.getElementById('statusText'), time=document.getElementById('updateTime');
+  const isMarket = updateDate();
+  const now=new Date(), ts=`${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+  time.textContent = `最后更新: ${ts}`;
+  if(success) { if(isMarket){dot.className='dot';txt.textContent='交易中 · 实时行情';} else{dot.className='dot closed';txt.textContent='已休市 · 显示最近收盘数据';} }
+  else { dot.className='dot closed'; txt.textContent='连接异常 · 点击手动刷新'; }
+}
+
+async function fetchAllData() {
+  try {
+    const [stockData,idxData,sectorData] = await Promise.all([fetchStocks(),fetchIndices(),fetchSectors()]);
+    renderStocks(stockData); renderIndices(idxData,sectorData); updateStatus(true);
+  } catch(e) { console.error(e); updateStatus(false); }
+}
+
+function startAutoRefresh() { stopAutoRefresh(); autoTimer=setInterval(()=>{if(document.getElementById('autoRefresh').checked)fetchAllData();},30000); }
+function stopAutoRefresh() { if(autoTimer){clearInterval(autoTimer);autoTimer=null;} }
+document.getElementById('autoRefresh').addEventListener('change',function(){if(this.checked)startAutoRefresh();else stopAutoRefresh();});
+updateDate(); fetchAllData(); startAutoRefresh();
+</script>
+</body>
+</html>
